@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import Nav from '../Nav/Nav'
-import meVideo from '../../assets/mevideo.mp4'
 import Footer from '../Footer/Footer'
 import AboutMe from '../AboutMe/AboutMe'
 import Skills from '../Skills/Skills'
@@ -11,6 +10,10 @@ import Contact from '../Contact/Contact'
 import BackToTop from '../BackToTop/BackToTop'
 import GitHubProjects from '../GitHubProjects/GitHubProjects'
 import Services from '../Services/Services'
+
+// Cloudinary-hosted video
+const meVideo = 'https://res.cloudinary.com/dcatavlch/video/upload/v1788851855/mevideo.b84f202812ac92516a22_rodedz.mp4'
+
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 40 },
