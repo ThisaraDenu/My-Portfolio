@@ -1,244 +1,86 @@
-import React, { useEffect, useState } from 'react'
-import logo from '../../assets/logo.png'
+import React, { useEffect, useRef, useState } from 'react'
 import cvPdf from '../../assets/THISARA DENUWAN.pdf'
+import './Nav.css'
 
-const CV_FILE_NAME = 'THISARA DENUWAN.pdf'
+const links = [
+  ['works', 'Work'],
+  ['about', 'About'],
+  ['skills', 'Skills'],
+  ['contact', 'Contact'],
+]
 
 function Nav() {
-  const [isVisible, setIsVisible] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuRef = useRef(null)
+  const toggleRef = useRef(null)
 
   useEffect(() => {
-    setIsVisible(true)
+    const updateNav = () => setScrolled(window.scrollY > 24)
+    updateNav()
+    window.addEventListener('scroll', updateNav, { passive: true })
+    return () => window.removeEventListener('scroll', updateNav)
   }, [])
 
-  const navLinkClass =
-    'text-gray-700 hover:text-gray-900 transition-all duration-300 ease-in-out relative group cursor-pointer inline-block pb-1'
-
-  const handleSmoothScroll = (e, targetId) => {
-    e.preventDefault()
-    const element = document.getElementById(targetId)
-    if (element) {
-      const navHeight = 80
-      const elementPosition = element.getBoundingClientRect().top + window.pageYOffset
-      const offsetPosition = elementPosition - navHeight
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      })
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const closeOutside = (event) => {
+      if (!menuRef.current.contains(event.target)) setIsMenuOpen(false)
     }
-    setIsMenuOpen(false)
-  }
-
-  const handleDownloadCv = async (e) => {
-    e.preventDefault()
-    setIsMenuOpen(false)
-
-    const pdfUrl = cvPdf.startsWith('http') ? cvPdf : `${window.location.origin}${cvPdf}`
-
-    try {
-      const response = await fetch(pdfUrl)
-      const buffer = await response.arrayBuffer()
-      const header = new TextDecoder().decode(new Uint8Array(buffer.slice(0, 4)))
-
-      if (!response.ok || header !== '%PDF') {
-        throw new Error('CV file not found')
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false)
+        toggleRef.current.focus()
       }
-
-      const blob = new Blob([buffer], { type: 'application/pdf' })
-      const objectUrl = URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = objectUrl
-      link.download = CV_FILE_NAME
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-      URL.revokeObjectURL(objectUrl)
-    } catch {
-      window.open(pdfUrl, '_blank', 'noopener,noreferrer')
     }
-  }
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [isMenuOpen])
+
+  const sectionLinks = links.map(([id, label]) => (
+    <a key={id} href={`#${id}`}>{label}</a>
+  ))
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-sm px-4 sm:px-6 md:px-10 py-4 md:py-5 transition-colors duration-300 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
-      }`}
-    >
-      <div className="max-w-[1600px] mx-auto flex items-center justify-between">
-        {/* Logo and Navigation Links - Left Side */}
-        <div className="flex items-center space-x-4 sm:space-x-8 lg:space-x-12">
-          <a href="#Home" className="block" onClick={(e) => handleSmoothScroll(e, 'Home')}>
-            <img
-              src={logo}
-              alt="Logo"
-              className="h-9 sm:h-10 md:h-12 w-auto transition-transform duration-300 ease-in-out hover:scale-110 cursor-pointer"
-            />
-          </a>
-
-          {/* Desktop nav links */}
-          <div className="hidden md:flex items-center space-x-5 lg:space-x-8 xl:space-x-10">
-            <a href="#Home" className={navLinkClass} onClick={(e) => handleSmoothScroll(e, 'Home')}>
-              Home
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 ease-in-out group-hover:w-full"></span>
-            </a>
-            <a
-              href="#about"
-              className={navLinkClass}
-              onClick={(e) => handleSmoothScroll(e, 'about')}
-            >
-              About Me
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 ease-in-out group-hover:w-full"></span>
-            </a>
-            <a
-              href="#skills"
-              className={navLinkClass}
-              onClick={(e) => handleSmoothScroll(e, 'skills')}
-            >
-              Skills
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 ease-in-out group-hover:w-full"></span>
-            </a>
-            <a
-              href="#works"
-              className={navLinkClass}
-              onClick={(e) => handleSmoothScroll(e, 'works')}
-            >
-              Works
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 ease-in-out group-hover:w-full"></span>
-            </a>
-            <a
-              href="#experience"
-              className={navLinkClass}
-              onClick={(e) => handleSmoothScroll(e, 'experience')}
-            >
-              Experience
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 ease-in-out group-hover:w-full"></span>
-            </a>
-            <a
-              href="#contact"
-              className={navLinkClass}
-              onClick={(e) => handleSmoothScroll(e, 'contact')}
-            >
-              Contact
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 ease-in-out group-hover:w-full"></span>
-            </a>
-          </div>
-        </div>
-
-        {/* Right side - Book a Call, CV (desktop) + Burger (mobile) */}
-        <div className="flex items-center gap-3 lg:gap-5">
-          {/* Download CV Button */}
-          <a
-            href={cvPdf}
-            download={CV_FILE_NAME}
-            onClick={handleDownloadCv}
-            className="hidden sm:flex text-sm md:text-base px-4 py-2 rounded-full border border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white transition-all duration-300 ease-in-out items-center gap-2"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            CV
-          </a>
-
-          <a
-            href="#contact"
-            className="hidden sm:flex text-gray-700 hover:text-gray-900 underline decoration-1 underline-offset-4 items-center gap-1 transition-all duration-300 ease-in-out group cursor-pointer text-sm md:text-base"
-            onClick={(e) => handleSmoothScroll(e, 'contact')}
-          >
-            Book A Call
-            <span className="inline-block transition-transform duration-300 ease-in-out group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-          </a>
-
-          {/* Burger button - mobile only */}
-          <button
-            type="button"
-            aria-label="Toggle menu"
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((v) => !v)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-gray-800 hover:bg-gray-100 transition-colors"
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-            >
-              {isMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile dropdown menu */}
+    <nav aria-label="Main" className={`portfolio-nav${scrolled ? ' is-scrolled' : ''}`}>
+      <a href="#Home" className="portfolio-brand" aria-label="Thisara Denuwan home">
+        <svg viewBox="0 0 60 40" fill="currentColor" aria-hidden="true">
+          <path d="M6 1h31l-4 9H22L10 39H0L12 10H2z" />
+          <path d="M40 1h3c13 0 20 10 14 23-4 10-12 15-24 15H15l10-25h10l-6 16h6c6 0 11-4 13-10 2-5-1-10-7-10h-5z" />
+        </svg>
+        Thisara Denuwan
+      </a>
+      <div className="portfolio-links">{sectionLinks}</div>
       <div
-        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
-          isMenuOpen ? 'max-h-[30rem] opacity-100 mt-3' : 'max-h-0 opacity-0'
-        }`}
+        ref={menuRef}
+        className="portfolio-menu"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false)
+        }}
       >
-        <div className="flex flex-col gap-1 pb-3">
-          <a
-            href="#Home"
-            className="px-2 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded"
-            onClick={(e) => handleSmoothScroll(e, 'Home')}
-          >
-            Home
-          </a>
-          <a
-            href="#about"
-            className="px-2 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded"
-            onClick={(e) => handleSmoothScroll(e, 'about')}
-          >
-            About Me
-          </a>
-          <a
-            href="#skills"
-            className="px-2 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded"
-            onClick={(e) => handleSmoothScroll(e, 'skills')}
-          >
-            Skills
-          </a>
-          <a
-            href="#works"
-            className="px-2 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded"
-            onClick={(e) => handleSmoothScroll(e, 'works')}
-          >
-            Works
-          </a>
-          <a
-            href="#experience"
-            className="px-2 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded"
-            onClick={(e) => handleSmoothScroll(e, 'experience')}
-          >
-            Experience
-          </a>
-          <a
-            href="#contact"
-            className="px-2 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded"
-            onClick={(e) => handleSmoothScroll(e, 'contact')}
-          >
-            Contact
-          </a>
-          <a
-            href={cvPdf}
-            download={CV_FILE_NAME}
-            onClick={handleDownloadCv}
-            className="px-2 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded font-bold"
-          >
-            Download CV
-          </a>
-          <a
-            href="#contact"
-            className="sm:hidden px-2 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded underline decoration-1 underline-offset-4"
-            onClick={(e) => handleSmoothScroll(e, 'contact')}
-          >
-            Book A Call ↗
-          </a>
+        <button
+          type="button"
+          ref={toggleRef}
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMenuOpen}
+          aria-controls="portfolio-dropdown"
+          onClick={() => setIsMenuOpen(open => !open)}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+            <path d={isMenuOpen ? 'M5 5l14 14M5 19 19 5' : 'M3 6h18M3 12h18M3 18h18'} />
+          </svg>
+        </button>
+        <div id="portfolio-dropdown" hidden={!isMenuOpen} onClick={() => setIsMenuOpen(false)}>
+          <a href="#Home">Home</a>
+          <div className="portfolio-mobile-links">{sectionLinks}</div>
+          <a href="#services">Services</a>
+          <a href="#experience">Experience</a>
+          <a href={cvPdf} download="THISARA DENUWAN.pdf">Download CV</a>
+          <a href="#contact">Book a call</a>
         </div>
       </div>
     </nav>

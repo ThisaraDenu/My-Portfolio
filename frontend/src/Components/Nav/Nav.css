@@ -1,0 +1,136 @@
+.portfolio-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 3.6vw;
+  padding: max(1.125rem, 3.55svh) 3.1vw 1rem 5.1vw;
+  color: #171819;
+  font-family: 'Manrope Variable', sans-serif;
+  transition: background-color .2s, padding .2s, box-shadow .2s;
+}
+
+.portfolio-brand {
+  display: flex;
+  align-items: center;
+  gap: .85vw;
+  margin-right: auto;
+  color: white;
+  font-size: clamp(1.1rem, 1.75vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.065em;
+}
+
+.portfolio-brand svg {
+  width: 2.05em;
+}
+
+.portfolio-links {
+  display: flex;
+  align-items: center;
+  gap: 2.8vw;
+  text-transform: uppercase;
+  font-size: clamp(.75rem, .95vw, 1.1rem);
+  font-weight: 750;
+  letter-spacing: .01em;
+}
+
+.portfolio-links a {
+  padding-block: .75rem;
+  transition: color .2s;
+}
+
+.portfolio-links a:hover,
+#portfolio-dropdown a:hover {
+  color: #bb3a0b;
+}
+
+.portfolio-menu {
+  position: relative;
+}
+
+.portfolio-menu button {
+  display: grid;
+  place-items: center;
+  width: clamp(2.75rem, 3.65vw, 4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4f4f4;
+  transition: color .2s, background-color .2s;
+}
+
+.portfolio-menu svg {
+  width: 44%;
+}
+
+.portfolio-menu button:is(:hover, [aria-expanded="true"]) {
+  background: #191919;
+  color: white;
+}
+
+#portfolio-dropdown {
+  position: absolute;
+  top: calc(100% + .65rem);
+  right: 0;
+  width: min(15rem, 90vw);
+  max-height: calc(100svh - 7.5rem);
+  overflow-y: auto;
+  padding: .6rem;
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: 0 .75rem 3rem #2b140e29;
+  font-weight: 650;
+}
+
+#portfolio-dropdown a {
+  display: block;
+  padding: .65rem .9rem;
+  border-radius: .7rem;
+}
+
+#portfolio-dropdown a:hover {
+  background: #fff3eb;
+}
+
+.portfolio-mobile-links {
+  display: none;
+}
+
+.portfolio-nav.is-scrolled {
+  padding-block: .75rem;
+  background: #fffffff5;
+  box-shadow: 0 1px 10px #0001;
+  backdrop-filter: blur(12px);
+}
+
+.portfolio-nav.is-scrolled .portfolio-brand {
+  color: #171819;
+}
+
+@media (max-width: 59.99rem), (max-aspect-ratio: 6/5) {
+  .portfolio-links {
+    display: none;
+  }
+
+  .portfolio-mobile-links {
+    display: block;
+  }
+}
+
+@media (max-width: 39.99rem), (max-aspect-ratio: 6/5) {
+  .portfolio-nav {
+    padding: 1rem 5.5vw;
+  }
+
+  .portfolio-brand {
+    gap: .55rem;
+    font-size: clamp(1.08rem, 4.8vw, 1.45rem);
+  }
+
+  .portfolio-nav:not(.is-scrolled) .portfolio-menu button {
+    background: #ffffff24;
+    color: white;
+    border: 1px solid #ffffff80;
+  }
+}

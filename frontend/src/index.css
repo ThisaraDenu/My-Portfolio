@@ -1,3 +1,6 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource/bebas-neue/latin-400.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,6 +10,10 @@ html, body, #root {
   padding: 0;
   min-height: 100%;
   width: 100%;
+}
+
+html {
+  scroll-padding-top: 5rem;
 }
 
 html, body {
@@ -21,48 +28,8 @@ img {
   height: auto;
 }
 
-@keyframes bump {
-  0%, 100% {
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
   }
-  20% {
-    transform: translateY(-10px);
-  }
-  40% {
-    transform: translateY(0);
-  }
-  55% {
-    transform: translateY(-5px);
-  }
-  70% {
-    transform: translateY(0);
-  }
-}
-
-.animate-bump {
-  animation: bump 3.2s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-
-.group:hover .animate-bump {
-  animation: none;
-}
-
-@keyframes scroll-arrow {
-  0% {
-    transform: translateY(-4px);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(4px);
-    opacity: 0.4;
-  }
-}
-
-.animate-scroll-arrow {
-  animation: scroll-arrow 1.6s ease-in-out infinite;
 }
