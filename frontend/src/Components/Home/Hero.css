@@ -1,7 +1,36 @@
+.hero-stage {
+  position: relative;
+  overflow: clip;
+}
+
+.hero-stage .is-outgoing,
+.paper-pull {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-stage .is-outgoing {
+  z-index: 2;
+  will-change: clip-path;
+}
+
+.paper-pull {
+  width: 100%;
+  height: 100%;
+  z-index: 51;
+  filter: drop-shadow(6px 8px 12px #130c2157) drop-shadow(0 -3px 5px #130c2129);
+}
+
 .portfolio-hero {
   --split: 52.5%;
   --gutter: 5.4vw;
   --portrait-width: min(72vw, max(28rem, 119svh));
+  --button-glow: #ffce61a8;
+  --mode-arrow: #ff56ef;
+  --mode-arrow-glow: #ff00dd;
+  --accent: #9c340a;
+  --label: #703318;
   position: relative;
   isolation: isolate;
   height: 100svh;
@@ -12,6 +41,18 @@
   background:
     radial-gradient(ellipse 49% 96% at 46% 75%, #ffb72d 0%, #ce5009 48%, transparent 96%),
     linear-gradient(135deg, #86220e, #b1370b 43%, #ca4c0b 69%, #922a10);
+}
+
+.portfolio-hero.is-neon {
+  --button-glow: #ef38ff9c;
+  --mode-arrow: #ffae48;
+  --mode-arrow-glow: #ff9800;
+  --accent: #6012ad;
+  --label: #5a218a;
+  background:
+    radial-gradient(ellipse 34% 47% at 19% 86%, #ef00ce, #a60093 36%, transparent 92%),
+    radial-gradient(ellipse 45% 78% at 48% 84%, #27a3f5, #3b02b2 43%, transparent 98%),
+    linear-gradient(155deg, #10022d 5%, #220354 47%, #100952 78%, #170482);
 }
 
 /* Extend the two halves of the footage to the edges of the viewport. */
@@ -59,6 +100,8 @@
   width: var(--fold-width);
   aspect-ratio: 116 / 92;
   overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
   border-bottom-right-radius: var(--panel-radius);
   color: white;
   font-size: clamp(.78rem, 1.02vw, 1.25rem);
@@ -66,6 +109,11 @@
   line-height: .98;
   letter-spacing: -.04em;
   text-align: left;
+}
+
+.hero-mode:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
 }
 
 .hero-mode > svg {
@@ -83,19 +131,13 @@
   display: inline-block;
   width: .78em;
   margin-left: .15em;
-  color: #ffae48;
+  color: var(--mode-arrow);
   vertical-align: baseline;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-mode {
     transition: width .45s cubic-bezier(.22, 1, .36, 1);
-  }
-
-  /* Only the visible fold and its label respond to the pointer. */
-  .hero-mode > svg path,
-  .hero-mode span {
-    pointer-events: auto;
   }
 
   .hero-mode span,
@@ -113,7 +155,7 @@
 
   .hero-mode:hover span svg {
     transform: translate(-.1em, -.24em) scale(1.16);
-    filter: drop-shadow(0 0 .25em #ff9800);
+    filter: drop-shadow(0 0 .25em var(--mode-arrow-glow));
   }
 }
 
@@ -158,7 +200,7 @@
   gap: 1.1em;
   padding-inline: 2.85em;
   background: white;
-  box-shadow: 0 .3em 2.8em #ffce61a8;
+  box-shadow: 0 .3em 2.8em var(--button-glow);
   color: #2d211c;
   font-weight: 700;
   font-size: clamp(.75rem, .96vw, 1.125rem);
@@ -196,7 +238,7 @@
 
 .hero-socials a:hover {
   background: white;
-  color: #9c340a;
+  color: var(--accent);
   transform: translateY(-3px);
 }
 
@@ -218,7 +260,7 @@
   font-size: .9em;
   text-transform: uppercase;
   letter-spacing: .075em;
-  color: #703318;
+  color: var(--label);
 }
 
 .hero-label svg {
@@ -275,6 +317,13 @@
     background:
       radial-gradient(ellipse 100% 40% at 54% 83%, #ffb92b, #d8500a 63%, transparent 100%),
       linear-gradient(130deg, #85200a, #b23706 58%, #b2440a);
+  }
+
+  .portfolio-hero.is-neon {
+    background:
+      radial-gradient(ellipse 87% 38% at 9% 82%, #ed00cd, #8000a0 44%, transparent 94%),
+      radial-gradient(ellipse 89% 34% at 53% 26%, #3b007e, transparent 74%),
+      linear-gradient(155deg, #10022d, #16013f 46%, #180691);
   }
 
   .hero-intro {
