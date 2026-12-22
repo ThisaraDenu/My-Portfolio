@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import ModeSwitch from '../ModeSwitch'
-import classicFigure from '../../assets/services-figure-classic.png'
-import classicOrbit from '../../assets/services-orbit-classic.png'
-import neonFigure from '../../assets/services-figure-neon.png'
-import neonOrbit from '../../assets/services-orbit-neon.png'
+import classicFigure from '../../assets/services-figure-classic.webp'
+import classicOrbit from '../../assets/services-orbit-classic.webp'
+import neonFigure from '../../assets/services-figure-neon.webp'
+import neonOrbit from '../../assets/services-orbit-neon.webp'
 import './Services.css'
 
 const services = [
@@ -181,6 +181,16 @@ export default function Services({ isNeon, onModeChange }) {
   const [open, setOpen] = useState(false)
   const current = services[index]
 
+  // Warm the other theme only after the hero has been revealed.
+  useEffect(() => {
+    const alternate = isNeon ? [classicFigure, classicOrbit] : [neonFigure, neonOrbit]
+    for (const src of alternate) {
+      const image = new Image()
+      image.fetchPriority = 'low'
+      image.src = src
+    }
+  }, [isNeon])
+
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       const shortScreen = entry.rootBounds?.height < entry.boundingClientRect.height
@@ -324,11 +334,11 @@ export default function Services({ isNeon, onModeChange }) {
           </header>
 
           <img className="services-figure" src={isNeon ? neonFigure : classicFigure}
-            alt="" loading="lazy" />
+            alt="" fetchPriority="low" />
 
           <div className="services-rig" inert={!open}>
             <div className="service-art">
-              <img src={isNeon ? neonOrbit : classicOrbit} alt="" loading="lazy" />
+              <img src={isNeon ? neonOrbit : classicOrbit} alt="" fetchPriority="low" />
               {open && !reduced && <CircuitLights />}
               {open && !reduced && (
                 <img key={current.target} className="service-pulse"

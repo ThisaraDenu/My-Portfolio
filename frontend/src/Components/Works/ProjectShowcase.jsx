@@ -98,7 +98,7 @@ export default function ProjectShowcase({ projects, index, onStep, onDetails }) 
             <span className="works-display">
               {projects.map((item, i) => (
                 <img key={item.title} className={i === index ? 'is-current' : ''}
-                  src={item.image} alt="" loading="lazy" draggable="false" />
+                  src={item.image} alt="" fetchPriority="low" draggable="false" />
               ))}
             </span>
           </span>

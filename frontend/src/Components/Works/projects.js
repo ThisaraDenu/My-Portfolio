@@ -1,6 +1,6 @@
-import sliitizenImage from '../../assets/SLIITIZEN.png'
-import campusFlowImage from '../../assets/Canpusflow.png'
-import police360Image from '../../assets/police360.png'
+import sliitizenImage from '../../assets/SLIITIZEN.webp'
+import campusFlowImage from '../../assets/Canpusflow.webp'
+import police360Image from '../../assets/police360.webp'
 
 const projects = [
   {

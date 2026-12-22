@@ -1,7 +1,6 @@
 import React from 'react'
 import SocialLinks from '../SocialLinks'
-import classicPortrait from '../../assets/thisara-classic.png'
-import neonPortrait from '../../assets/thisara-neon.png'
+import { portraits } from '../../intro'
 import './AboutMe.css'
 
 export default function AboutMe({ isNeon }) {
@@ -17,11 +16,10 @@ export default function AboutMe({ isNeon }) {
       <div className="about-layout">
         <div className="about-portrait">
           <img
-            src={isNeon ? neonPortrait : classicPortrait}
+            src={isNeon ? portraits.neon : portraits.classic}
             alt="Thisara Goonetilleke"
             width="1122"
             height="1402"
-            loading="lazy"
           />
         </div>
 

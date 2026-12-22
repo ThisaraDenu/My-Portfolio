@@ -2,10 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import PaperPull from './PaperPull'
 import SocialLinks from '../SocialLinks'
-import classicVideo from '../../assets/head-turn.mp4'
-import classicPoster from '../../assets/head-turn.webp'
-import neonVideo from '../../assets/neon-head-turn.mp4'
-import neonPoster from '../../assets/neon-head-turn.webp'
+import { posters, videos as defaultVideos } from '../../intro'
 import './Hero.css'
 
 const localTime = new Intl.DateTimeFormat('en-US', {
@@ -91,15 +88,16 @@ function Portrait({ src, poster }) {
 
     observer.observe(video)
     return () => observer.disconnect()
-  }, [reducedMotion])
+  }, [reducedMotion, src])
 
-  if (reducedMotion) return <img src={poster} alt="" />
+  if (reducedMotion || !src) return <img src={poster} alt="" />
 
   return <video ref={videoRef} src={src} poster={poster} muted playsInline autoPlay aria-hidden="true" />
 }
 
-function HeroPage({ isNeon, onSwitch, outgoingRef, focusOnMount }) {
+function HeroPage({ isNeon, videos, onSwitch, outgoingRef, focusOnMount }) {
   const outgoing = Boolean(outgoingRef)
+  const theme = isNeon ? 'neon' : 'classic'
   return (
     <div
       ref={outgoingRef}
@@ -107,7 +105,7 @@ function HeroPage({ isNeon, onSwitch, outgoingRef, focusOnMount }) {
       inert={outgoing}
     >
       <div className="hero-portrait">
-        <Portrait src={isNeon ? neonVideo : classicVideo} poster={isNeon ? neonPoster : classicPoster} />
+        <Portrait src={videos[theme]} poster={posters[theme]} />
         <ModeCorner isNeon={isNeon} onSwitch={onSwitch} focusOnMount={focusOnMount} />
       </div>
       <div className="hero-intro">
@@ -130,7 +128,7 @@ function HeroPage({ isNeon, onSwitch, outgoingRef, focusOnMount }) {
   )
 }
 
-export default function Hero({ isNeon, onModeChange }) {
+export default function Hero({ isNeon, onModeChange, videos = defaultVideos }) {
   const [keyboard, setKeyboard] = useState(false)
   const [turning, setTurning] = useState(false)
   const reducedMotion = useReducedMotion()
@@ -149,8 +147,8 @@ export default function Hero({ isNeon, onModeChange }) {
   return (
     <section id="Home" aria-labelledby="hero-name" className="hero-stage">
       {/* Keep the playing video on the old sheet until the fold clears it. */}
-      <HeroPage key={isNeon} isNeon={isNeon} onSwitch={switchMode} focusOnMount={keyboard} />
-      {turning && <HeroPage key={!isNeon} isNeon={!isNeon} outgoingRef={outgoingRef} />}
+      <HeroPage key={isNeon} isNeon={isNeon} videos={videos} onSwitch={switchMode} focusOnMount={keyboard} />
+      {turning && <HeroPage key={!isNeon} isNeon={!isNeon} videos={videos} outgoingRef={outgoingRef} />}
       {turning && <PaperPull sheetRef={outgoingRef} setTurning={setTurning} />}
     </section>
   )

@@ -1,0 +1,77 @@
+html:has(#intro) {
+  overflow: hidden;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #101014;
+  color: #faf9fb;
+  user-select: none;
+  touch-action: none;
+}
+
+.intro-panel {
+  width: min(78vw, 22rem);
+}
+
+.intro-mark {
+  display: block;
+  width: 100%;
+  height: min(54vw, 49svh, 15rem);
+  margin-bottom: clamp(1.25rem, 5svh, 3rem);
+}
+
+.intro-orbit {
+  animation: orbit 2.8s linear infinite reverse;
+}
+
+.intro-orbit-neon {
+  animation-duration: 3.6s;
+  animation-delay: -1.8s;
+}
+
+@keyframes orbit {
+  to { transform: rotate(1turn); }
+}
+
+.intro-meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  row-gap: .9rem;
+  margin-inline: 5%;
+  text-transform: uppercase;
+  font: 600 clamp(.72rem, 2.5vw, .82rem)/1.4 Consolas, monospace;
+  letter-spacing: .1em;
+}
+
+.intro-value {
+  color: #ff9b60;
+  font-size: 1.15em;
+  letter-spacing: 0;
+}
+
+.intro-meter::before, .intro-meter::after {
+  content: '';
+  grid-area: 2 / 1 / 3 / -1;
+  height: 3px;
+  border-radius: 3px;
+  background: #38373e;
+}
+
+.intro-meter::after {
+  background: linear-gradient(90deg, #ee70ff, #ff8d4d);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  transition: transform .15s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-orbit { animation: none; }
+  .intro-orbit-neon { transform: rotate(.5turn); }
+  .intro-meter::after { transition: none; }
+}

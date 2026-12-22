@@ -1,8 +1,7 @@
 import React, { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import ModeSwitch from '../ModeSwitch'
-import classicPortrait from '../../assets/thisara-classic.png'
-import neonPortrait from '../../assets/thisara-neon.png'
+import { portraits } from '../../intro'
 import './Experience.css'
 
 const branches = [
@@ -140,7 +139,7 @@ function TreeCrown({ isNeon }) {
         </g>
       </svg>
       <div className="tree-portrait">
-        <img src={isNeon ? neonPortrait : classicPortrait} width="1122" height="1402" alt="Thisara" loading="lazy" />
+        <img src={isNeon ? portraits.neon : portraits.classic} width="1122" height="1402" alt="Thisara" loading="lazy" />
       </div>
     </div>
   )
