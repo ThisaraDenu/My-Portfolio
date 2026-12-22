@@ -42,12 +42,7 @@ export default function AboutMe({ isNeon }) {
             Thissadenugoon@gmail.com
           </a>
           <div className="about-socials">
-            <a href="https://www.facebook.com/thisara.denuwan.374" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M14 22v-9h3l.5-3.5H14V7.3C14 6.2 14.3 5.5 15.9 5.5H18V2.3a22 22 0 0 0-3-.3c-3.1 0-5.2 1.9-5.2 5.3v2.2H6.5V13h3.3v9z" />
-              </svg>
-            </a>
-            <SocialLinks />
+            <SocialLinks facebook />
           </div>
         </div>
       </div>

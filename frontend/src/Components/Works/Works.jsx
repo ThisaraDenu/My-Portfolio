@@ -1,209 +1,228 @@
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import sliitizenImage from '../../assets/SLIITIZEN.png'
-import campusFlowImage from '../../assets/Canpusflow.png'
-import police360Image from '../../assets/police360.png'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useInView, useReducedMotion } from 'framer-motion'
+import ModeSwitch from '../ModeSwitch'
+import ProjectShowcase, { Technology } from './ProjectShowcase'
+import './Works.css'
+import './ProjectDetails.css'
+import projects from './projects'
 
-const projects = [
-  {
-    title: 'Sliitizen',
-    description:
-      'SLIITIZEN is a full-stack social productivity app built with React, Vite, Node.js, Express, and MongoDB. It includes JWT authentication, protected routes, reusable frontend components, and a RESTful backend for user interaction, posts, notifications, groups, and resources.',
-    details:
-      'SLIITIZEN is a full-stack social productivity web app built with React, Vite, Node.js, Express, and MongoDB. It features JWT-based authentication, protected frontend and backend routes, and a modular architecture with reusable React components and Express controllers. The backend uses MongoDB with Mongoose for data modeling, secure password hashing via bcryptjs, and RESTful API endpoints for authentication, posts, notifications, groups, resources, and more.',
-    highlights: [
-      'React 19 frontend with Vite, React Router v7, Context API, and Axios',
-      'Node.js + Express backend with JWT auth and middleware for secure access',
-      'MongoDB database integration with Mongoose',
-      'Clean project structure across frontend/ and backend/',
-      'Designed for scalable user management, social interaction, and content sharing',
-    ],
-    tags: ['React', 'Tailwind CSS', 'Vercel'],
-    gradient: 'from-sky-500 to-blue-700',
-    link: 'https://sliitizen.vercel.app/',
-    image: sliitizenImage,
-    icon: (
-      <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4a6 6 0 014.472 9.747M12 6v12M6.343 6.343l11.314 11.314" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Campus Flow',
-    description:
-      'CampusFlow is a full-stack campus operations platform with a React/Tailwind frontend and Spring Boot/MongoDB backend for managing resource bookings, incident tickets, notifications, and role-based access for students, staff, and admins..',
-    details:
-      'CampusFlow is a full-stack campus operations system built to streamline resource booking, incident ticketing, notifications, and role-based campus management. It combines a modern React frontend with a Spring Boot backend, delivering a polished experience for students, staff, and administrators.',
-    highlights: [
-      'Secure JWT and Google OAuth2 authentication',
-      'Resource booking with conflict handling and approval workflows',
-      'Incident ticket creation, comments, escalation, and SLA-based workflows',
-      'Per-user notifications with read/unread state management',
-      'Admin dashboards for user management and campus analytics',
-    ],
-    tags: ['React', 'Spring Boot', 'MongoDB'],
-    gradient: 'from-fuchsia-500 to-purple-700',
-    link: 'https://campus-flow-opal.vercel.app/',
-    image: campusFlowImage,
-    icon: (
-      <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m0 0L6 13.5m6 6l6-6.5" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Police360',
-    description:
-      'Police360 is a full-stack incident management platform built with React (Vite) and Tailwind on the frontend and Node.js, Express, and MongoDB on the backend. It features role-based JWT authentication, interactive Leaflet maps, PDF/Excel export, file uploads, and admin tools for streamlined police reporting and case management.',
-    details:
-      'Police360 is a full-stack incident management platform built with React (Vite) and Tailwind on the frontend and Node.js, Express, and MongoDB on the backend. It features role-based JWT authentication, interactive Leaflet maps, reporting and export (PDF/Excel), file uploads, and admin tools to streamline police reporting and case management. The app supports centralized accident/case reporting, suspect/criminal records, officer scheduling, and analytics dashboards with map-based visualizations.',
-    highlights: [
-      'Reporting & Cases: create, update, and track accidents, investigations, IT cases, and general reports',
-      'Records Management: CRUD for offenders, victims, officers, vehicles, schedules, and requests',
-      'Map & Visuals: interactive Leaflet maps and Recharts dashboards for incident location and trends',
-      'File Handling & Export: uploads with Multer, PDF/Excel export using jsPDF, exceljs, and xlsx',
-      'Security: JWT authentication with role-based middleware for Admin, Officer, and IT Officer',
-      'Admin Tools: seed script for admin user and pagination for large datasets',
-    ],
-    tags: ['React', 'Node.js', 'MongoDB'],
-    gradient: 'from-emerald-500 to-teal-700',
-    link: 'https://police360-frontend.vercel.app/',
-    image: police360Image,
-    icon: (
-      <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 2a10 10 0 100 20 10 10 0 000-20zm3 10h-2v2a2 2 0 11-4 0v-2H9a2 2 0 110-4h2V6a2 2 0 114 0v2h2a2 2 0 110 4z" />
-      </svg>
-    ),
-  },
-]
+const number = value => String(value).padStart(2, '0')
 
-function Works() {
-  const [selectedProject, setSelectedProject] = useState(null)
-
+function ExternalArrow() {
   return (
-    <section id="works" className="w-full bg-gray-550 py-16 sm:py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#050509] mb-4">
-            Featured Works
-          </h2>
-          <p className="text-[#7B7B7B] text-base sm:text-lg">Recent projects I've worked on</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group cursor-pointer flex flex-col bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              onClick={() => setSelectedProject(project)}
-            >
-              <div
-                className={`w-full h-48 sm:h-56 bg-gradient-to-br ${project.gradient} flex items-center justify-center relative overflow-hidden`}
-              >
-                <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=')] [background-size:20px_20px]"
-                />
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    className="w-full h-full object-cover object-center"
-                  />
-                ) : (
-                  <div className="relative z-10 transform group-hover:scale-110 transition-transform duration-500">{project.icon}</div>
-                )}
-              </div>
-
-              <div className="p-6 sm:p-8 flex flex-col flex-grow">
-                <div className="flex justify-between items-start mb-4">
-                  <h3 className="text-xl font-bold text-[#050509] group-hover:text-gray-600 transition-colors">{project.title}</h3>
-                  <a
-                    href={project.link || '#works'}
-                    target={project.link ? '_blank' : undefined}
-                    rel={project.link ? 'noopener noreferrer' : undefined}
-                    className="text-gray-400 hover:text-black transition-colors"
-                    aria-label={project.link ? `View live ${project.title}` : `View ${project.title}`}
-                    onClick={(event) => event.stopPropagation()}
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
-                </div>
-
-                <p className="text-[#7B7B7B] text-sm leading-relaxed mb-6 flex-grow">{project.description}</p>
-
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      {selectedProject && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div className="w-full max-w-4xl max-h-[85vh] overflow-hidden rounded-3xl bg-white shadow-2xl flex flex-col" onClick={(event) => event.stopPropagation()}>
-            <div className="relative">
-              {selectedProject.image && (
-                <img
-                  src={selectedProject.image}
-                  alt={`${selectedProject.title} preview`}
-                  className="w-full max-h-[45vh] object-contain bg-slate-900"
-                />
-              )}
-              <button
-                className="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-gray-700 shadow hover:bg-white"
-                onClick={() => setSelectedProject(null)}
-              >
-                <span className="sr-only">Close details</span>
-                ×
-              </button>
-            </div>
-            <div className="space-y-6 p-8 overflow-y-auto" style={{ maxHeight: 'calc(85vh - 14rem)' }}>
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <h3 className="text-3xl font-bold text-[#050509]">{selectedProject.title}</h3>
-                  <p className="mt-2 text-sm text-gray-500">Click outside or use the close button to dismiss.</p>
-                </div>
-                <a
-                  href={selectedProject.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-slate-700"
-                  onClick={(event) => event.stopPropagation()}
-                >
-                  View live site
-                </a>
-              </div>
-              <p className="text-gray-600 leading-relaxed">{selectedProject.details || selectedProject.description}</p>
-              {selectedProject.highlights && (
-                <div>
-                  <h4 className="mb-3 text-lg font-semibold text-[#050509]">Key highlights</h4>
-                  <ul className="list-inside list-disc space-y-2 text-gray-600">
-                    {selectedProject.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M5 19 19 5M5 5h14v14" />
+    </svg>
   )
 }
 
-export default Works
+const symbols = {
+  group: 'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M16 4a3.5 3.5 0 0 1 0 6.5 M17 14a5 5 0 0 1 5 5v2',
+  bell: 'M5 11V9a7 7 0 0 1 14 0v2q0 4 2 6H3q2-2 2-6 M9.5 20a3 3 0 0 0 5 0',
+  lock: 'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2 M7 10V7a5 5 0 0 1 10 0v3 M12 14v3',
+  calendar: 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4m10-4v4 M3 10h18 M8.5 15.5l2.5 2.5 4.5-5',
+  ticket: 'M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4z M15 5v2m0 4v2m0 4v2',
+  chart: 'M3 3v18h18 M8 16v-5m5 5V5m5 11V8',
+  files: 'M8 2h9l4 4v12H8z M16 2v5h5 M4 6v16h13 M11.5 11h6m-6 3h4',
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  close: 'M5 5l14 14M19 5 5 19',
+  expand: 'M9 4H4v5M4 4l6 6m5 10h5v-5m0 5-6-6',
+}
+
+function DetailIcon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+      strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={symbols[name]} />
+    </svg>
+  )
+}
+
+function ProjectPreview({ project }) {
+  const viewer = useRef(null)
+  const label = `${project.title} preview`
+  const domain = new URL(project.link).hostname
+
+  return (
+    <>
+      <button type="button" className="project-window" aria-label={`Enlarge ${label}`}
+        aria-haspopup="dialog" onClick={() => viewer.current.showModal()}>
+        <span className="project-address">
+          <i />{domain}<DetailIcon name="expand" />
+        </span>
+        <img src={project.image} alt={label} />
+      </button>
+      <dialog className="project-viewer" aria-label={label} ref={viewer}
+        onClick={event => { if (event.target === viewer.current) viewer.current.close() }}>
+        <header className="project-address">
+          <i />{domain}
+          <button type="button" aria-label="Close preview" onClick={() => viewer.current.close()}>
+            <DetailIcon name="close" />
+          </button>
+        </header>
+        <div><img src={project.image} alt={label} /></div>
+      </dialog>
+    </>
+  )
+}
+
+function ProjectDetails({ project, index, onDismiss }) {
+  const dialog = useRef(null)
+  useLayoutEffect(() => {
+    const node = dialog.current
+    node.showModal()
+    return () => node.close()
+  }, [])
+
+  return (
+    <dialog ref={dialog} className="works-dialog" aria-labelledby="project-title"
+      onCancel={event => { if (event.target === dialog.current) onDismiss() }}
+      onClick={event => { if (event.target === dialog.current) onDismiss() }}>
+      <button type="button" className="project-close" aria-label="Close details" onClick={onDismiss}>
+        <DetailIcon name="close" />
+      </button>
+      <article>
+        <header className="project-banner">
+          <div className="project-intro">
+            <p className="project-category"><span>{number(index + 1)}</span>{project.category}</p>
+            <h3 id="project-title">{project.title}</h3>
+            <p>{project.description}</p>
+            <a href={project.link} target="_blank" rel="noopener noreferrer">View live site <ExternalArrow /></a>
+          </div>
+          <ProjectPreview project={project} />
+        </header>
+        <div className="project-facts">
+          <div>
+            <h4>Key highlights</h4>
+            <ul>
+              {project.highlights.map(([icon, title, text]) => (
+                <li key={title}>
+                  <span><DetailIcon name={icon} /></span>
+                  <div><h5>{title}</h5><p>{text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Tech stack</h4>
+            <dl>
+              {project.stack.map(([name, tools]) => (
+                <div key={name}><dt>{name}</dt><dd>{tools}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </article>
+    </dialog>
+  )
+}
+
+function ProjectControls({ playing, reduced, onStep, onPlay }) {
+  return (
+    <div className="works-controls" role="group" aria-label="Project controls">
+      <button type="button" onClick={() => onStep(-1)} aria-label="Previous project">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8" /></svg>
+      </button>
+      {!reduced && (
+        <button type="button" className="works-play" onClick={onPlay}
+          aria-label={playing ? 'Pause slideshow' : 'Start slideshow'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" stroke="none" d={playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 3v18l15-9z'} />
+          </svg>
+        </button>
+      )}
+      <button type="button" onClick={() => onStep(1)} aria-label="Next project">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8" /></svg>
+      </button>
+    </div>
+  )
+}
+
+export default function Works({ isNeon, onModeChange }) {
+  const preview = useRef(null)
+  const visible = useInView(preview, { amount: .4 })
+  const reduced = useReducedMotion()
+  const [playing, setPlaying] = useState(false)
+  const [details, setDetails] = useState(false)
+  const [index, setIndex] = useState(0)
+  const project = projects[index]
+  const automatic = visible && playing && !reduced
+
+  useEffect(() => {
+    if (!automatic) return
+    const timer = setTimeout(() => setIndex((index + 1) % projects.length), 8000)
+    return () => clearTimeout(timer)
+  }, [automatic, index])
+
+  function step(delta) {
+    setPlaying(false)
+    setIndex((index + delta + projects.length) % projects.length)
+  }
+
+  function onKeyDown(event) {
+    if (details || event.altKey || event.ctrlKey || event.metaKey) return
+    const previous = event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+    if (previous || event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault()
+      step(previous ? -1 : 1)
+    }
+  }
+
+  function openDetails() {
+    setPlaying(false)
+    setDetails(true)
+  }
+
+  return (
+    <section id="works" aria-labelledby="works-title" className={`portfolio-works${isNeon ? ' is-neon' : ''}`}
+      onKeyDown={onKeyDown}>
+      <div className="works-layout">
+        <header className="works-heading">
+          <h2 id="works-title">Featured <span>Works</span></h2>
+          <ModeSwitch isNeon={isNeon} onModeChange={onModeChange} />
+        </header>
+
+        <div className="works-preview" ref={preview}>
+          <ProjectShowcase projects={projects} index={index} onStep={step} onDetails={openDetails} />
+        </div>
+
+        <div className="works-summary" onFocus={() => setPlaying(false)}>
+          <div aria-live={automatic ? 'off' : 'polite'} aria-atomic="true">
+            <div key={project.title} className="works-story">
+              <p className="works-category">{project.category}</p>
+              <h3>{project.title}</h3>
+              <p className="works-description">{project.description}</p>
+              <ul aria-label="Technologies">
+                {project.tags.map(tag => <li key={tag}><Technology name={tag} />{tag}</li>)}
+              </ul>
+            </div>
+          </div>
+          <div className="works-actions">
+            <button type="button" onClick={openDetails} aria-haspopup="dialog">
+              Project details
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                <path d="M3 12h18m-8-8 8 8-8 8" />
+              </svg>
+            </button>
+            <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View live ${project.title}`}>
+              Live site <ExternalArrow />
+            </a>
+          </div>
+        </div>
+
+        <div className="works-footer">
+          <div className="works-index" role="group" aria-label="Select a project">
+            {projects.map((item, i) => (
+              <button key={item.title} type="button" onClick={() => step(i - index)}
+                aria-pressed={i === index} className={i === index && automatic ? 'is-playing' : ''}>
+                <span aria-hidden="true">{number(i + 1)}</span>{item.title}
+              </button>
+            ))}
+          </div>
+          <ProjectControls playing={playing} reduced={reduced} onStep={step} onPlay={() => setPlaying(!playing)} />
+        </div>
+      </div>
+      {details && <ProjectDetails project={project} index={index} onDismiss={() => setDetails(false)} />}
+    </section>
+  )
+}

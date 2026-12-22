@@ -35,11 +35,6 @@
   min-height: 0;
 }
 
-.portfolio-services[data-preview="true"] ~ .portfolio-back-to-top {
-  visibility: hidden;
-  pointer-events: none;
-}
-
 .services-stage {
   position: sticky;
   top: var(--nav-height);
@@ -174,15 +169,10 @@
   pointer-events: none;
 }
 
-.services-header h2,
-.services-mode {
+.services-header h2 {
   display: flex;
   align-items: center;
   gap: .7em;
-  font-weight: 700;
-}
-
-.services-header h2 {
   font: 800 clamp(1rem, 1.3cqw, 1.5rem)/1 'Manrope Variable', sans-serif;
   letter-spacing: -.04em;
   text-transform: none;
@@ -191,31 +181,6 @@
 .services-header h2 svg {
   width: 1.35em;
   color: var(--signal);
-}
-
-.services-mode {
-  min-height: 2.75rem;
-  padding-inline: 1em;
-  border: 1px solid var(--line);
-  background: white;
-  pointer-events: auto;
-}
-
-.services-mode:hover {
-  border-color: var(--signal);
-  background: var(--tint);
-}
-
-.services-mode svg {
-  width: 1.3em;
-  color: var(--signal);
-}
-
-.services-mode i {
-  width: .65em;
-  aspect-ratio: 1;
-  background: var(--signal);
-  transform: rotate(45deg);
 }
 
 .services-figure {
@@ -596,7 +561,6 @@
 }
 
 .services-controls button:hover,
-.services-mode:hover,
 .service-index button:hover {
   color: var(--signal);
 }
@@ -639,7 +603,6 @@
 
   .services-header h2 { gap: .4em; }
   .services-header h2 svg { width: 1.1em; }
-  .services-mode { font-size: .92em; padding-inline: .7em; }
   .services-rig { display: contents; }
 
   .service-art {

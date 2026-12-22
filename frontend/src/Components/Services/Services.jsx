@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
+import ModeSwitch from '../ModeSwitch'
 import classicFigure from '../../assets/services-figure-classic.png'
 import classicOrbit from '../../assets/services-orbit-classic.png'
 import neonFigure from '../../assets/services-figure-neon.png'
@@ -306,8 +307,7 @@ export default function Services({ isNeon, onModeChange }) {
 
   return (
     <section id="services" ref={section} aria-labelledby="services-heading"
-      className={`portfolio-services${isNeon ? ' is-neon' : ''}${open ? ' is-exploring' : ''}`}
-      data-preview={visible && !open}>
+      className={`portfolio-services${isNeon ? ' is-neon' : ''}${open ? ' is-exploring' : ''}`}>
       <div ref={stage} className="services-stage" onPointerMove={open ? parallax : undefined}
         onTouchStart={e => { swipe.current = open && e.touches.length === 1 ? e.touches[0] : null }}
         onTouchEnd={open ? finishSwipe : undefined}>
@@ -320,13 +320,7 @@ export default function Services({ isNeon, onModeChange }) {
               </svg>
               My Services
             </h2>
-            <button type="button" className="services-mode" onClick={() => onModeChange(!isNeon)}
-              aria-label={`Switch to ${isNeon ? 'Classic' : 'Neon'} mode`}>
-              <i /> {isNeon ? 'Neon' : 'Classic'} mode
-              <svg viewBox="0 0 18 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <path d="M1 4h15l-3-3M17 10H2l3 3" />
-              </svg>
-            </button>
+            <ModeSwitch isNeon={isNeon} onModeChange={onModeChange} />
           </header>
 
           <img className="services-figure" src={isNeon ? neonFigure : classicFigure}

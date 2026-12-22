@@ -1,0 +1,36 @@
+.portfolio-mode {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  min-height: 2.75rem;
+  padding-inline: 1em;
+  border: 1px solid var(--line);
+  background: var(--paper, white);
+  font: 700 clamp(.7rem, .8vw, .875rem)/1.4 Consolas, 'Courier New', monospace;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.portfolio-mode:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+  background: var(--tint);
+}
+
+.portfolio-mode svg {
+  width: 1.3em;
+  color: var(--signal);
+}
+
+.portfolio-mode i {
+  width: .65em;
+  aspect-ratio: 1;
+  background: var(--signal);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 59.99rem), (orientation: portrait) {
+  .portfolio-mode { font-size: .65rem; padding-inline: .7em; }
+}

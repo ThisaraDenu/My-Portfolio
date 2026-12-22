@@ -1,4 +1,6 @@
 .portfolio-nav {
+  --nav-accent: #bb3a0b;
+  --nav-tint: #fff3eb;
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
@@ -9,6 +11,12 @@
   color: #171819;
   font-family: 'Manrope Variable', sans-serif;
   transition: background-color .2s, padding .2s, box-shadow .2s;
+}
+
+.portfolio-nav.is-neon {
+  --nav-accent: #7621de;
+  --nav-tint: #f3eaff;
+  color: #000;
 }
 
 .portfolio-brand {
@@ -41,9 +49,9 @@
   transition: color .2s;
 }
 
-.portfolio-links a:hover,
-#portfolio-dropdown a:hover {
-  color: #bb3a0b;
+.portfolio-links a:is(:hover, :focus-visible),
+#portfolio-dropdown a:is(:hover, :focus-visible) {
+  color: var(--nav-accent);
 }
 
 .portfolio-menu {
@@ -89,8 +97,8 @@
   border-radius: .7rem;
 }
 
-#portfolio-dropdown a:hover {
-  background: #fff3eb;
+#portfolio-dropdown a:is(:hover, :focus-visible) {
+  background: var(--nav-tint);
 }
 
 .portfolio-mobile-links {
@@ -105,7 +113,7 @@
 }
 
 .portfolio-nav.is-scrolled .portfolio-brand {
-  color: #171819;
+  color: inherit;
 }
 
 @media (max-width: 59.99rem), (max-aspect-ratio: 6/5) {
