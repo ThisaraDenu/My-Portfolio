@@ -5,7 +5,7 @@ import './Nav.css'
 const links = [
   ['works', 'Work'],
   ['about', 'About'],
-  ['skills', 'Skills'],
+  ['services', 'My Services'],
   ['contact', 'Contact'],
 ]
 
@@ -77,7 +77,6 @@ function Nav() {
         <div id="portfolio-dropdown" hidden={!isMenuOpen} onClick={() => setIsMenuOpen(false)}>
           <a href="#Home">Home</a>
           <div className="portfolio-mobile-links">{sectionLinks}</div>
-          <a href="#services">Services</a>
           <a href="#experience">Experience</a>
           <a href={cvPdf} download="THISARA DENUWAN.pdf">Download CV</a>
           <a href="#contact">Book a call</a>

@@ -136,6 +136,9 @@ export default function Hero({ isNeon, onModeChange }) {
   const reducedMotion = useReducedMotion()
   const outgoingRef = useRef(null)
 
+  // Only restore focus for a keyboard switch made on this page corner.
+  useEffect(() => { setKeyboard(false) }, [isNeon])
+
   function switchMode(event) {
     if (turning) return
     setTurning(!reducedMotion)

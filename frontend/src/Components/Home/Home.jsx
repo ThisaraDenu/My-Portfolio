@@ -4,7 +4,6 @@ import Nav from '../Nav/Nav'
 import Hero from './Hero'
 import Footer from '../Footer/Footer'
 import AboutMe from '../AboutMe/AboutMe'
-import Skills from '../Skills/Skills'
 import Works from '../Works/Works'
 import Experience from '../Experience/Experience'
 import Contact from '../Contact/Contact'
@@ -34,19 +33,13 @@ function Home() {
   }
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#f2f2f2]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#f2f2f2]">
       <Nav />
       <Hero isNeon={isNeon} onModeChange={setIsNeon} />
 
       <AboutMe isNeon={isNeon} />
 
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={sectionVariants}>
-        <Services />
-      </motion.div>
-
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={sectionVariants}>
-        <Skills />
-      </motion.div>
+      <Services isNeon={isNeon} onModeChange={setIsNeon} />
 
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={sectionVariants}>
         <Works />

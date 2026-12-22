@@ -27,8 +27,8 @@ function Footer() {
                 About Me
                 <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full" />
               </button>
-              <button type="button" onClick={() => scrollTo('skills')} className="text-gray-400 hover:text-white text-sm font-medium relative group transition-colors">
-                Skills
+              <button type="button" onClick={() => scrollTo('services')} className="text-gray-400 hover:text-white text-sm font-medium relative group transition-colors">
+                My Services
                 <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full" />
               </button>
               <button type="button" onClick={() => scrollTo('works')} className="text-gray-400 hover:text-white text-sm font-medium relative group transition-colors">
