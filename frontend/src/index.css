@@ -13,7 +13,10 @@ html, body, #root {
 }
 
 html {
-  scroll-padding-top: 5rem;
+  --nav-button-size: clamp(2.75rem, 3.65vw, 4rem);
+  --nav-padding-y: .75rem;
+  --nav-height: calc(var(--nav-button-size) + 2 * var(--nav-padding-y));
+  scroll-padding-top: var(--nav-height);
 }
 
 html, body {

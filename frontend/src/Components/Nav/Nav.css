@@ -53,7 +53,7 @@
 .portfolio-menu button {
   display: grid;
   place-items: center;
-  width: clamp(2.75rem, 3.65vw, 4rem);
+  width: var(--nav-button-size);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #f4f4f4;
@@ -98,7 +98,7 @@
 }
 
 .portfolio-nav.is-scrolled {
-  padding-block: .75rem;
+  padding-block: var(--nav-padding-y);
   background: #fffffff5;
   box-shadow: 0 1px 10px #0001;
   backdrop-filter: blur(12px);

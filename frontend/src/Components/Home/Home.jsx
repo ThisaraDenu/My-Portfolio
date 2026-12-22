@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import Nav from '../Nav/Nav'
 import Hero from './Hero'
@@ -22,6 +22,8 @@ const sectionVariants = {
 }
 
 function Home() {
+  const [isNeon, setIsNeon] = useState(false)
+
   const scrollToContact = (e) => {
     e.preventDefault()
     const el = document.getElementById('contact')
@@ -34,11 +36,9 @@ function Home() {
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#f2f2f2]">
       <Nav />
-      <Hero />
+      <Hero isNeon={isNeon} onModeChange={setIsNeon} />
 
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={sectionVariants}>
-        <AboutMe />
-      </motion.div>
+      <AboutMe isNeon={isNeon} />
 
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={sectionVariants}>
         <Services />

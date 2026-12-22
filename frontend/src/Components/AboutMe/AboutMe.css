@@ -1,0 +1,248 @@
+.portfolio-about {
+  --about-height: calc(100dvh - var(--nav-height));
+  --paper: #fff;
+  --ink: #141720;
+  --body: #444550;
+  --accent: #c33e08;
+  --corner: #ff9048;
+  --block: #141720;
+  --disc: linear-gradient(140deg, #ff8c16, #f04408 75%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Manrope Variable', sans-serif;
+}
+
+.portfolio-about.is-neon {
+  --paper: #100627;
+  --ink: #fcfaff;
+  --body: #d5cee8;
+  --accent: #ff60df;
+  --corner: #7625f6;
+  --block: #1fcaff;
+  --disc: linear-gradient(140deg, #ff33b6, #a200eb 80%);
+}
+
+.about-corner-start,
+.about-corner-end {
+  position: absolute;
+  z-index: -1;
+  fill: var(--corner);
+}
+
+.about-corner-start {
+  inset: 0 auto auto 0;
+  width: min(24%, 24rem, var(--about-height) * .48);
+}
+
+.about-corner-end {
+  inset: auto 0 0 auto;
+  width: min(27%, 54% - 15rem, 27rem, var(--about-height) * .54);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: center;
+  max-width: 100rem;
+  min-height: var(--about-height);
+  margin-inline: auto;
+}
+
+.about-portrait {
+  position: relative;
+  justify-self: center;
+  align-self: end;
+  width: min(80%, max(15rem, var(--about-height) * .66));
+  container-type: inline-size;
+}
+
+.about-portrait::before,
+.about-portrait::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+}
+
+/* The long arm of the L runs off the left edge behind the portrait. */
+.about-portrait::before {
+  inset: 17% 2% 15% -100vw;
+  background:
+    linear-gradient(var(--block) 0 0) top right / 20cqw 100% no-repeat,
+    linear-gradient(var(--block) 0 0) bottom / 100% 25% no-repeat;
+}
+
+.about-portrait::after {
+  top: 19%;
+  left: -5%;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--disc);
+}
+
+.about-intro {
+  padding-block: clamp(1.25rem, 4dvh, 3rem);
+  padding-right: 6%;
+}
+
+.about-intro h2 {
+  font-size: clamp(1.65rem, min(3.2vw, 6.5dvh), 3.2rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -.047em;
+  word-spacing: .025em;
+  text-wrap: balance;
+}
+
+.about-intro h2 span,
+.about-role {
+  color: var(--accent);
+}
+
+.about-role {
+  margin-top: .2em;
+  font-size: clamp(1.35rem, min(2.45vw, 5dvh), 2.45rem);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.about-bio {
+  max-width: min(93%, 60ch);
+  margin-block: clamp(1rem, min(2vw, 3.5dvh), 2rem);
+  color: var(--body);
+  font-size: clamp(1rem, min(1.25vw, 2.55dvh), 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.about-email {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  font-size: clamp(.9375rem, 1.15vw, 1.15rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.about-email:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.about-socials {
+  display: flex;
+  gap: .65rem;
+}
+
+.about-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--accent);
+}
+
+.about-socials svg {
+  width: 48%;
+}
+
+.about-intro a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.about-socials a:hover {
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-intro a {
+    transition: transform .2s ease, color .2s ease, background-color .2s ease;
+  }
+
+  .about-socials a:hover {
+    transform: translateY(-3px);
+  }
+
+  .about-intro a:active {
+    transform: scale(.97);
+  }
+}
+
+@media (max-width: 47.99rem), (orientation: portrait) {
+  .about-layout {
+    grid-template-columns: 100%;
+    grid-template-rows: 1fr auto;
+    padding-top: 4dvh;
+  }
+
+  /* Let the bio set its own height and fit the portrait in the remaining row. */
+  .about-portrait {
+    align-self: center;
+    width: auto;
+    height: 100%;
+    min-height: 11rem;
+    max-height: min(78vw, 42dvh);
+    aspect-ratio: 1122 / 1402;
+  }
+
+  .about-portrait img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .about-corner-start {
+    width: 33%;
+  }
+
+  .about-corner-end {
+    width: 34%;
+    max-width: calc(94% - 14rem);
+  }
+
+  .about-intro {
+    width: min(100%, 44rem);
+    margin-inline: auto;
+    padding: 2.5dvh 5vw 3dvh;
+  }
+
+  .about-intro h2 {
+    font-size: clamp(1.45rem, 6.3vw, 2.75rem);
+  }
+
+  .about-role {
+    font-size: clamp(1.25rem, 4.7vw, 2rem);
+  }
+
+  .about-bio {
+    max-width: 55ch;
+    margin-block: clamp(1rem, 2dvh, 1.5rem);
+    font-size: clamp(1rem, 2.3vw, 1.25rem);
+  }
+}
+
+@media (max-width: 30rem) and (max-height: 51rem) {
+  .about-layout {
+    padding-top: 3dvh;
+  }
+
+  .about-portrait {
+    min-height: 9rem;
+  }
+
+  .about-bio {
+    margin-block: .625rem;
+    font-size: clamp(.875rem, 2dvh, 1rem);
+    line-height: 1.4;
+  }
+}

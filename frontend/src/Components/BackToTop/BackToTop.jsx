@@ -4,11 +4,19 @@ function BackToTop() {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
+    const about = document.getElementById('about')
     const toggleVisibility = () => {
-      setIsVisible(window.pageYOffset > 400)
+      // On phones, wait until the button can sit beside the social links.
+      const readingBio = window.innerWidth < 768 && about?.getBoundingClientRect().bottom > window.innerHeight + 1
+      setIsVisible(window.scrollY > 400 && !readingBio)
     }
-    window.addEventListener('scroll', toggleVisibility)
-    return () => window.removeEventListener('scroll', toggleVisibility)
+    toggleVisibility()
+    window.addEventListener('scroll', toggleVisibility, { passive: true })
+    window.addEventListener('resize', toggleVisibility)
+    return () => {
+      window.removeEventListener('scroll', toggleVisibility)
+      window.removeEventListener('resize', toggleVisibility)
+    }
   }, [])
 
   const scrollToTop = () => {

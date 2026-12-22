@@ -1,46 +1,56 @@
 import React from 'react'
-import meImage from '../../assets/me.png'
+import SocialLinks from '../SocialLinks'
+import classicPortrait from '../../assets/thisara-classic.png'
+import neonPortrait from '../../assets/thisara-neon.png'
+import './AboutMe.css'
 
-function AboutMe() {
+export default function AboutMe({ isNeon }) {
   return (
-    <section
-      id="about"
-      className="w-full bg-[#f2f2f2] py-16 sm:py-20 md:py-28"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
-        {/* Section heading - centered */}
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-10 sm:mb-14 md:mb-16 text-center text-[#050509]">
-          About me
-        </h2>
+    <section id="about" aria-label="About me" className={`portfolio-about${isNeon ? ' is-neon' : ''}`}>
+      <svg className="about-corner-start" viewBox="0 0 240 107" aria-hidden="true">
+        <path d="M0 0H240C240 48 201 74 139 74C75 74 43 62 0 107Z" />
+      </svg>
+      <svg className="about-corner-end" viewBox="0 0 270 190" aria-hidden="true">
+        <path d="M270 0C231 95 172 52 81 73C20 87 -14 139 18 190H270Z" />
+      </svg>
 
-        {/* Two-column layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-start">
-          {/* Left column - Image */}
-          <div className="flex justify-center md:justify-start">
-            <img
-              src={meImage}
-              alt="Thisara Goonetilleke"
-              className="w-full max-w-sm sm:max-w-md md:max-w-lg rounded-3xl object-cover shadow-2xl"
-            />
-          </div>
+      <div className="about-layout">
+        <div className="about-portrait">
+          <img
+            src={isNeon ? neonPortrait : classicPortrait}
+            alt="Thisara Goonetilleke"
+            width="1122"
+            height="1402"
+            loading="lazy"
+          />
+        </div>
 
-          {/* Right column - Content */}
-          <div className="flex flex-col gap-6 sm:gap-8">
-            {/* Introduction heading */}
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#7B7B7B]">
-              Hi, I'm Thisara Goonetilleke, a based in Sri Lanka.
-            </h3>
+        <div className="about-intro">
+          <h2>Hello, I’m <span>Thisara Goonetilleke</span></h2>
+          <p className="about-role">Full-stack Developer</p>
+          <p className="about-bio">
+            I am a results-driven Software Engineering undergraduate with a deep-seated passion
+            for building high-impact solutions that streamline organizational workflows.
+            I pride myself on being a self-motivated developer who thrives on solving complex
+            problems with efficiency and precision. Beyond coding, I am a flexible and
+            enthusiastic team player with the interpersonal skills necessary to bridge the gap
+            between technical requirements and collaborative success. I am eager to apply my
+            technical curiosity and friendly, proactive attitude to a fast-paced development team.
+          </p>
 
-            {/* Paragraph text */}
-            <p className="text-[#050509] leading-relaxed text-sm sm:text-base md:text-lg">
-              "I am a results-driven Software Engineering undergraduate with a deep-seated passion for building high-impact solutions that streamline organizational workflows. I pride myself on being a self-motivated developer who thrives on solving complex problems with efficiency and precision. Beyond coding, I am a flexible and enthusiastic team player with the interpersonal skills necessary to bridge the gap between technical requirements and collaborative success. I am eager to apply my technical curiosity and friendly, proactive attitude to a fast-paced development team."
-            </p>
-
+          <a className="about-email" href="mailto:Thissadenugoon@gmail.com">
+            Thissadenugoon@gmail.com
+          </a>
+          <div className="about-socials">
+            <a href="https://www.facebook.com/thisara.denuwan.374" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 22v-9h3l.5-3.5H14V7.3C14 6.2 14.3 5.5 15.9 5.5H18V2.3a22 22 0 0 0-3-.3c-3.1 0-5.2 1.9-5.2 5.3v2.2H6.5V13h3.3v9z" />
+              </svg>
+            </a>
+            <SocialLinks />
           </div>
         </div>
       </div>
     </section>
   )
 }
-
-export default AboutMe
